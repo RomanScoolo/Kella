@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kella: A Bajoran Card Game - Complete Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #d4af37;
+            --accent-copper: #b87333;
+            --accent-bronze: #8b6914;
+            --dark-bg: #0a0e27;
+            --darker-bg: #05070f;
+            --card-bg: rgba(15, 25, 50, 0.85);
+            --border-glow: rgba(212, 175, 55, 0.3);
+            --text-light: #e0e6ed;
+            --text-dim: #8a9bb0;
+            --tears-blue: #4a90e2;
+            --fire-red: #e74c3c;
+            --stars-gold: #f39c12;
+            --earth-green: #27ae60;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, #0f1729 50%, #1a0f2e 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 105, 20, 0.06) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+            animation: pulse 12s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.6; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-copper), var(--primary-gold));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.5rem;
+            animation: shimmer 4s ease-in-out infinite;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-dim);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--primary-gold);
+            margin-top: 1rem;
+            opacity: 0.9;
+        }
+
+        .intro-box {
+            background: var(--card-bg);
+            border: 2px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .intro-box::before {
+            content: '✦';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: var(--primary-gold);
+        }
+
+        .intro-box h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .intro-box p {
+            line-height: 1.9;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .section-header {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            color: var(--primary-gold);
+            margin: 4rem 0 2rem;
+            padding-left: 1.5rem;
+            border-left: 5px solid var(--accent-copper);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            position: relative;
+        }
+
+        .section-header::before {
+            content: '✦';
+            position: absolute;
+            left: -0.7rem;
+            color: var(--primary-gold);
+            font-size: 1rem;
+        }
+
+        .deck-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .deck-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.6s ease-out backwards;
+        }
+
+        .deck-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.3);
+            border-color: var(--primary-gold);
+        }
+
+        .deck-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .deck-card-icon {
+            font-size: 2rem;
+        }
+
+        .suit-symbols {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 2rem;
+            justify-content: center;
+        }
+
+        .suit-symbol {
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .suit-symbol:hover {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        .hand-rankings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .hand-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-left: 4px solid var(--primary-gold);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.6s ease-out backwards;
+        }
+
+        .hand-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
+        }
+
+        .hand-rank {
+            display: inline-block;
+            background: var(--accent-bronze);
+            color: var(--primary-gold);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hand-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hand-value {
+            font-size: 1.1rem;
+            color: var(--stars-gold);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .hand-description {
+            color: var(--text-dim);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .sacred-hand {
+            border-left-color: var(--stars-gold);
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.05), rgba(212, 175, 55, 0.05));
+        }
+
+        .sacred-hand .hand-rank {
+            background: var(--stars-gold);
+            color: #000;
+        }
+
+        .phase-guide {
+            background: var(--card-bg);
+            border: 2px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .phase {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .phase:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .phase-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .phase-number {
+            background: var(--accent-copper);
+            color: #000;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .phase-content {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .phase-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+        }
+
+        .phase-content li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .phase-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary-gold);
+        }
+
+        .strategy-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(139, 105, 20, 0.1));
+            border: 1px solid var(--primary-gold);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .strategy-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-gold);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .strategy-box p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .info-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(138, 155, 176, 0.1);
+            color: var(--text-dim);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .info-card li::before {
+            content: '✦';
+            color: var(--primary-gold);
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        .cultural-note {
+            background: linear-gradient(135deg, rgba(74, 144, 226, 0.1), rgba(212, 175, 55, 0.1));
+            border-left: 4px solid var(--tears-blue);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .proverb {
+            background: var(--card-bg);
+            border: 2px solid var(--primary-gold);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 3rem auto;
+            max-width: 800px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--primary-gold);
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .proverb::before,
+        .proverb::after {
+            content: '✦';
+            position: absolute;
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+        }
+
+        .proverb::before {
+            top: -0.5rem;
+            left: 1rem;
+        }
+
+        .proverb::after {
+            bottom: -0.5rem;
+            right: 1rem;
+        }
+
+        .legend-box {
+            background: var(--card-bg);
+            border: 2px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .legend-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .legend-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .legend-symbol {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .legend-text strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .legend-text span {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 5rem;
+            border-top: 2px solid var(--border-glow);
+            color: var(--text-dim);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header {
+                font-size: 1.6rem;
+            }
+
+            .hand-rankings {
+                grid-template-columns: 1fr;
+            }
+
+            .deck-overview {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kella</h1>
+            <div class="subtitle">A Bajoran Card Game</div>
+            <div class="tagline">"Walk with the Prophets"</div>
+        </header>
+
+        <div class="intro-box">
+            <h2>Overview</h2>
+            <p>Kella is a traditional Bajoran card game that combines elements of poker-style hand building with strategic combination scoring. The game reflects Bajoran spiritual philosophy, where combinations of religious figures represent different aspects of wisdom and enlightenment.</p>
+            <p>Designed based on references from the Star Trek Titan novel "Synthesis," Kella has become a beloved pastime throughout the Alpha Quadrant. Even Commander Tuvok of the USS Voyager was known to play regularly, appreciating its logical complexity despite its spiritual symbolism.</p>
+        </div>
+
+        <h2 class="section-header">The Deck</h2>
+
+        <div class="deck-overview">
+            <div class="deck-card" style="animation-delay: 0.1s;">
+                <h3><span class="deck-card-icon">👑</span> Face Cards</h3>
+                <p style="color: var(--text-dim); margin-bottom: 1rem;">12 total cards (4 of each type)</p>
+                <div style="margin: 1rem 0;">
+                    <div style="color: var(--primary-gold); font-weight: 600; margin: 0.5rem 0;">⚜️ The Emissary</div>
+                    <div style="color: var(--text-dim); font-size: 0.95rem; margin-left: 1.5rem;">Divine guidance and prophecy</div>
+                </div>
+                <div style="margin: 1rem 0;">
+                    <div style="color: var(--primary-gold); font-weight: 600; margin: 0.5rem 0;">🏛️ The Kai</div>
+                    <div style="color: var(--text-dim); font-size: 0.95rem; margin-left: 1.5rem;">Spiritual authority and wisdom</div>
+                </div>
+                <div style="margin: 1rem 0;">
+                    <div style="color: var(--primary-gold); font-weight: 600; margin: 0.5rem 0;">📿 The Ranjen</div>
+                    <div style="color: var(--text-dim); font-size: 0.95rem; margin-left: 1.5rem;">Theological scholarship and teaching</div>
+                </div>
+            </div>
+
+            <div class="deck-card" style="animation-delay: 0.2s;">
+                <h3><span class="deck-card-icon">🎴</span> Numbered Cards</h3>
+                <p style="color: var(--text-dim); margin-bottom: 1rem;">36 total cards (4 suits × 9 ranks)</p>
+                <div class="suit-symbols">
+                    <span class="suit-symbol" style="color: var(--tears-blue);">💧</span>
+                    <span class="suit-symbol" style="color: var(--fire-red);">🔥</span>
+                    <span class="suit-symbol" style="color: var(--stars-gold);">⭐</span>
+                    <span class="suit-symbol" style="color: var(--earth-green);">🗻</span>
+                </div>
+                <p style="color: var(--text-dim); font-size: 0.95rem; text-align: center; margin-top: 1rem;">The four suits represent the Prophets' paths, each containing cards numbered 1-9</p>
+            </div>
+
+            <div class="deck-card" style="animation-delay: 0.3s;">
+                <h3><span class="deck-card-icon">🎲</span> Game Setup</h3>
+                <p style="color: var(--text-dim); margin-bottom: 1rem;">Total deck: 48 cards</p>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 0.5rem 0; color: var(--text-light);">👥 2-6 players</li>
+                    <li style="padding: 0.5rem 0; color: var(--text-light);">💰 Each player antes 2 lita</li>
+                    <li style="padding: 0.5rem 0; color: var(--text-light);">🃏 Deal 5 cards per player</li>
+                    <li style="padding: 0.5rem 0; color: var(--text-light);">↻ Play clockwise from dealer</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="legend-box">
+            <h3>The Four Prophets' Paths</h3>
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <span class="legend-symbol" style="color: var(--tears-blue);">💧</span>
+                    <div class="legend-text">
+                        <strong style="color: var(--tears-blue);">Tears</strong>
+                        <span>Sacrifice and compassion</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-symbol" style="color: var(--fire-red);">🔥</span>
+                    <div class="legend-text">
+                        <strong style="color: var(--fire-red);">Fire</strong>
+                        <span>Purification and transformation</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-symbol" style="color: var(--stars-gold);">⭐</span>
+                    <div class="legend-text">
+                        <strong style="color: var(--stars-gold);">Stars</strong>
+                        <span>Guidance and prophecy</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-symbol" style="color: var(--earth-green);">🗻</span>
+                    <div class="legend-text">
+                        <strong style="color: var(--earth-green);">Earth</strong>
+                        <span>Foundation and stability</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-header">Gameplay</h2>
+
+        <div class="phase-guide">
+            <div class="phase">
+                <div class="phase-title">
+                    <span class="phase-number">1</span>
+                    <span>The Draw</span>
+                </div>
+                <div class="phase-content">
+                    <p>Players assess their initial hands and make strategic decisions about which cards to keep.</p>
+                    <ul>
+                        <li>Players may discard up to 3 cards and draw replacements</li>
+                        <li>Starting with the player left of the dealer</li>
+                        <li>One betting round after draws (check, bet, call, raise, or fold)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="phase">
+                <div class="phase-title">
+                    <span class="phase-number">2</span>
+                    <span>The Revelation</span>
+                </div>
+                <div class="phase-content">
+                    <p>This phase introduces a unique strategic element where players can signal their pursuit of powerful combinations.</p>
+                    <ul>
+                        <li>Players declare if they're seeking a "Sacred Combination" (face card combo)</li>
+                        <li>Another betting round commences</li>
+                        <li>Players may discard 1 additional card and draw 1 replacement</li>
+                        <li>Declaring "seeking" can be used for bluffing or signaling strength</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="phase">
+                <div class="phase-title">
+                    <span class="phase-number">3</span>
+                    <span>The Reckoning</span>
+                </div>
+                <div class="phase-content">
+                    <p>The final showdown where hands are revealed and the winner is determined.</p>
+                    <ul>
+                        <li>Final betting round</li>
+                        <li>Showdown - remaining players reveal their hands</li>
+                        <li>Highest ranking hand wins the pot</li>
+                        <li>Sacred Combinations beat standard hands of equal base value</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Betting Rules</h3>
+                <ul>
+                    <li>Minimum bet: 1 lita</li>
+                    <li>Maximum raise: current pot size</li>
+                    <li>Maximum 3 raises per round</li>
+                    <li>Players can check, bet, call, raise, or fold</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Cultural Customs</h3>
+                <ul>
+                    <li>Say "Walk with the Prophets" when folding</li>
+                    <li>The dealer is called "The Guide"</li>
+                    <li>Traditional games include meditation breaks</li>
+                    <li>Stars suit is most prized in Bajoran culture</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Face Card Rankings</h3>
+                <ul>
+                    <li>Kai (highest)</li>
+                    <li>Emissary</li>
+                    <li>Ranjen (lowest)</li>
+                    <li>Used for tiebreakers</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-header">Hand Rankings</h2>
+        <p style="color: var(--text-dim); margin: 1rem 0 2rem; font-size: 1.1rem;">From lowest to highest value. Sacred Combinations override basic hands of equal value.</p>
+
+        <h3 style="font-family: 'Orbitron', sans-serif; color: var(--accent-copper); font-size: 1.6rem; margin: 2rem 0 1.5rem;">Basic Hands</h3>
+
+        <div class="hand-rankings">
+            <div class="hand-card" style="animation-delay: 0.1s;">
+                <span class="hand-rank">Rank 1</span>
+                <div class="hand-name">High Card</div>
+                <div class="hand-value">5 lita</div>
+                <div class="hand-description">No combination. Highest card determines winner in the event of a tie.</div>
+            </div>
+
+            <div class="hand-card" style="animation-delay: 0.15s;">
+                <span class="hand-rank">Rank 2</span>
+                <div class="hand-name">Pair</div>
+                <div class="hand-value">7 lita</div>
+                <div class="hand-description">Two cards of the same rank. Common but weak hand.</div>
+            </div>
+
+            <div class="hand-card" style="animation-delay: 0.2s;">
+                <span class="hand-rank">Rank 3</span>
+                <div class="hand-name">Two Pair</div>
+                <div class="hand-value">10 lita</div>
+                <div class="hand-description">Two different pairs in the same hand. Solid basic hand.</div>
+            </div>
+
+            <div class="hand-card" style="animation-delay: 0.25s;">
+                <span class="hand-rank">Rank 4</span>
+                <div class="hand-name">Three of a Kind</div>
+                <div class="hand-value">15 lita</div>
+                <div class="hand-description">Three cards of the same rank. A respectable hand that often wins.</div>
+            </div>
+
+            <div class="hand-card" style="animation-delay: 0.3s;">
+                <span class="hand-rank">Rank 5</span>
+                <div class="hand-name">Sequence</div>
+                <div class="hand-value">20 lita</div>
+                <div class="hand-description">Five cards in numerical order, any suit. Example: 3-4-5-6-7.</div>
+            </div>
+
+            <div class="hand-card" style="animation-delay: 0.35s;">
+                <span class="hand-rank">Rank 6</span>
+                <div class="hand-name">Flush</div>
+                <div class="hand-value">25 lita</div>
+                <div class="hand-description">Five cards of the same suit, not in sequence. Strong hand.</div>
+            </div>
+
+            <div class="hand-card" style="animation-delay: 0.4s;">
+                <span class="hand-rank">Rank 7</span>
+                <div class="hand-name">Full Path</div>
+                <div class="hand-value">35 lita</div>
+                <div class="hand-description">Three of a kind plus a pair. Very strong combination.</div>
+            </div>
+
+            <div class="hand-card" style="animation-delay: 0.45s;">
+                <span class="hand-rank">Rank 8</span>
+                <div class="hand-name">Four of a Kind</div>
+                <div class="hand-value">50 lita</div>
+                <div class="hand-description">Four cards of the same rank. Extremely powerful hand.</div>
+            </div>
+
+            <div class="hand-card" style="animation-delay: 0.5s;">
+                <span class="hand-rank">Rank 9</span>
+                <div class="hand-name">Pure Sequence</div>
+                <div class="hand-value">75 lita</div>
+                <div class="hand-description">Five cards in sequence, all of the same suit. The highest basic hand.</div>
+            </div>
+        </div>
+
+        <h3 style="font-family: 'Orbitron', sans-serif; color: var(--stars-gold); font-size: 1.6rem; margin: 3rem 0 1.5rem;">Sacred Combinations</h3>
+        <p style="color: var(--text-dim); margin-bottom: 2rem; font-size: 1.05rem;">These special face card combinations override basic hands and carry spiritual significance in Bajoran tradition.</p>
+
+        <div class="hand-rankings">
+            <div class="hand-card sacred-hand" style="animation-delay: 0.55s;">
+                <span class="hand-rank">Rank 10</span>
+                <div class="hand-name">The Learned Ones</div>
+                <div class="hand-value">40 lita</div>
+                <div class="hand-description">Emissary + Ranjen + any three cards. Bonus: +5 lita if the three cards are a flush.</div>
+            </div>
+
+            <div class="hand-card sacred-hand" style="animation-delay: 0.6s;">
+                <span class="hand-rank">Rank 11</span>
+                <div class="hand-name">The Bearers of Truth</div>
+                <div class="hand-value">60 lita</div>
+                <div class="hand-description">Ranjen + Ranjen + any three cards. Bonus: +10 lita if the three cards form a sequence.</div>
+            </div>
+
+            <div class="hand-card sacred-hand" style="animation-delay: 0.65s;">
+                <span class="hand-rank">Rank 12</span>
+                <div class="hand-name">The Answered Question</div>
+                <div class="hand-value">80 lita</div>
+                <div class="hand-description">Kai + Ranjen + any three cards. Bonus: +15 lita if the three cards are all the same suit.</div>
+            </div>
+
+            <div class="hand-card sacred-hand" style="animation-delay: 0.7s;">
+                <span class="hand-rank">Rank 13</span>
+                <div class="hand-name">The Divine Assembly</div>
+                <div class="hand-value">100 lita</div>
+                <div class="hand-description">Kai + Emissary + Ranjen (any three additional cards). Bonus: +20 lita if all five cards share the same suit.</div>
+            </div>
+
+            <div class="hand-card sacred-hand" style="animation-delay: 0.75s; border: 2px solid var(--stars-gold);">
+                <span class="hand-rank">Rank 14</span>
+                <div class="hand-name">The Prophecy Fulfilled ✦</div>
+                <div class="hand-value">150 lita</div>
+                <div class="hand-description">All three face card types (at least 2 of one type) plus two cards forming a pair. Example: Kai + Kai + Emissary + Ranjen + Ranjen. The rarest and most coveted hand in Kella.</div>
+            </div>
+        </div>
+
+        <div class="cultural-note">
+            <strong style="color: var(--primary-gold); display: block; margin-bottom: 0.5rem;">Spiritual Significance:</strong>
+            Winning with The Prophecy Fulfilled is said to bring good fortune and is considered a sign of blessing from the Prophets. Traditional Bajoran players will often take a moment of silence to acknowledge this rare achievement.
+        </div>
+
+        <h2 class="section-header">Strategy Guide</h2>
+
+        <div class="strategy-box">
+            <h3>Playing Face Cards</h3>
+            <p>Face cards are powerful but rare. Holding multiple face cards significantly increases your chance of achieving Sacred Combinations, which can override even strong basic hands.</p>
+            <p>Consider the risk: declaring that you're "seeking" a Sacred Combination in Phase 2 signals strength to other players but also commits you to that strategy. Use this declaration wisely—it can be an effective bluff or a genuine signal of power.</p>
+        </div>
+
+        <div class="strategy-box">
+            <h3>Suit Management</h3>
+            <p>Tracking which suits have been played helps predict the likelihood of flushes. Pay attention to discards and revealed cards.</p>
+            <p>The Stars suit (⭐) is most prized in Bajoran culture and psychologically valuable. The Tears suit (💧) is considered slightly unlucky by superstition, though this has no mechanical effect.</p>
+        </div>
+
+        <div class="strategy-box">
+            <h3>Betting Psychology</h3>
+            <p>Conservative betting on numbered hands is wise—save your aggressive raises for when you hold face cards or Sacred Combinations.</p>
+            <p>Watch for players who always declare "seeking Sacred Combination" in Phase 2. They may be bluffing to drive others out of the pot. Conversely, experienced players may downplay strong hands to keep opponents in and build a larger pot.</p>
+        </div>
+
+        <h2 class="section-header">Tiebreakers</h2>
+
+        <div class="info-grid">
+            <div class="info-card" style="grid-column: 1 / -1;">
+                <h3>When Two Players Have Equal Hands</h3>
+                <ul>
+                    <li>Sacred Combinations beat standard hands of the same base value</li>
+                    <li>Within the same hand type, higher card values win</li>
+                    <li>Face cards rank: Kai (highest), Emissary, Ranjen (lowest)</li>
+                    <li>If still tied after all comparisons, the pot is split equally</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-header">Game Variations</h2>
+
+        <div class="deck-overview">
+            <div class="deck-card" style="animation-delay: 0.1s;">
+                <h3>⚡ Speed Kella</h3>
+                <p style="color: var(--text-dim); margin-top: 1rem;">A faster-paced variant with only two betting rounds and no card exchanges after the initial draw. Perfect for quick games or casual play.</p>
+            </div>
+
+            <div class="deck-card" style="animation-delay: 0.2s;">
+                <h3>🏛️ Temple Kella</h3>
+                <p style="color: var(--text-dim); margin-top: 1rem;">Played with only face cards and cards 5-9, making Sacred Combinations more common. Favored in religious contexts and formal ceremonies.</p>
+            </div>
+
+            <div class="deck-card" style="animation-delay: 0.3s;">
+                <h3>✨ Prophet's Challenge</h3>
+                <p style="color: var(--text-dim); margin-top: 1rem;">Wild card variant where Emissary cards can represent any other card, adding unpredictability and higher-value hands to gameplay.</p>
+            </div>
+        </div>
+
+        <h2 class="section-header">Cultural Notes</h2>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Traditional Gameplay</h3>
+                <ul>
+                    <li>Games on Bajor can last for hours</li>
+                    <li>Meditation breaks are customary</li>
+                    <li>Often played in temple courtyards</li>
+                    <li>Considered a form of spiritual contemplation</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Notable Players</h3>
+                <ul>
+                    <li>Commander Tuvok (USS Voyager) - regular player</li>
+                    <li>Appreciated for logical complexity</li>
+                    <li>Popular in Starfleet lounges</li>
+                    <li>Played across the Alpha Quadrant</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Etiquette</h3>
+                <ul>
+                    <li>Respectful silence during dealing</li>
+                    <li>Never rush another player's decision</li>
+                    <li>Honor the spiritual significance</li>
+                    <li>Thank the dealer ("The Guide") after each round</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="proverb">
+            "In kella, as in life, wisdom comes from knowing when to hold your faith and when to let it guide others."
+            <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">— Bajoran proverb</div>
+        </div>
+
+        <footer>
+            <p>This game guide is inspired by references in Star Trek Titan: "Synthesis"</p>
+            <p>Star Trek and related marks are trademarks of CBS Studios Inc.</p>
+            <p style="margin-top: 1.5rem; opacity: 0.7;">May the Prophets guide your hand</p>
+        </footer>
+    </div>
+</body>
+</html>
